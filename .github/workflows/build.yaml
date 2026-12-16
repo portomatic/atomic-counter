@@ -26,7 +26,7 @@ permissions:
 jobs:
   build:
     name: build (${{ matrix.platform.name }}-${{ matrix.python.version }})
-    runs-on: ${{ matrix.platform.os }}
+    runs-on: ${{ (matrix.platform.os == 'macos-26') && 'xcode-27' || matrix.platform.os }}
 
     strategy:
       matrix:
